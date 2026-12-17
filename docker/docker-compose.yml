@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: devtrace-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: devtrace
+      POSTGRES_PASSWORD: devtrace_local_password
+      POSTGRES_DB: devtrace
+    ports:
+      - "5432:5432"
+    volumes:
+      - devtrace_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devtrace -d devtrace"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  devtrace_postgres_data:
