@@ -6,8 +6,6 @@ DevTrace AI is an application monitoring and debugging platform designed to help
 
 The goal is to reduce the time developers spend investigating production issues by connecting application telemetry, source-code analysis, and automated testing.
 
-> 🚧 **Project Status:** Early development – Core event ingestion and the initial Node.js SDK are under development.
-
 ## Key Features
 
 ### Current implementation
